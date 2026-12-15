@@ -1124,7 +1124,7 @@
         </div>
         <div class="ios-list">
           <label class="ios-switch"><span>Tillegg for forrige måned følger lønnen</span><input type="checkbox" id="tilleggLag" checked></label>
-          <label class="ios-switch"><span>Halv skatt i desember</span><input type="checkbox" id="halfTaxDec" checked></label>
+          <label class="ios-switch"><span>Halv skatt i november</span><input type="checkbox" id="halfTaxDec" checked></label>
         </div>
         <p class="muted small" style="margin:0">Hent tallene fra lønnsslippen. De lagres bare på denne enheten.</p>
       </section>
@@ -2516,7 +2516,7 @@ function computeSalaryTotals(filteredWeeks) {
     tilleggPerMonth[m] = earned[src] ? earned[src].total : 0;
     fastPerMonth[m] = fastLonn;
     bruttoPerMonth[m] = fastLonn + tilleggPerMonth[m];
-    taxRatePerMonth[m] = taxPctVal / 100 * (S.halfDec && m.endsWith('-12') ? 0.5 : 1);
+    taxRatePerMonth[m] = taxPctVal / 100 * (S.halfDec && m.endsWith('-11') ? 0.5 : 1);
     skattPerMonth[m] = bruttoPerMonth[m] * taxRatePerMonth[m];
     nettoPerMonth[m] = bruttoPerMonth[m] - skattPerMonth[m];
   });
@@ -2560,7 +2560,7 @@ function calcPayslip() {
     <div class="tile accent"><span class="eyebrow">Neste utbetaling</span><span class="v">${kr(R.nettoPerMonth[pk])}</span><span class="s">netto 20. ${MONTH_NAMES[pp.month-1].toLowerCase()}</span></div>
     <div class="tile good"><span class="eyebrow">Netto ${lonnYear}</span><span class="v">${kr(S.netto)}</span><span class="s">snitt ${kr(S.snittNetto)} per måned</span></div>
     <div class="tile"><span class="eyebrow">Brutto ${lonnYear}</span><span class="v">${kr(S.brutto)}</span><span class="s">herav ${kr(S.tillegg)} i tillegg</span></div>
-    <div class="tile"><span class="eyebrow">Skatt ${lonnYear}</span><span class="v">${kr(S.skatt)}</span><span class="s">${R.taxPctVal} % trekk${R.settings.halfDec ? ', halv i desember' : ''}</span></div>
+    <div class="tile"><span class="eyebrow">Skatt ${lonnYear}</span><span class="v">${kr(S.skatt)}</span><span class="s">${R.taxPctVal} % trekk${R.settings.halfDec ? ', halv i november' : ''}</span></div>
     <div class="tile"><span class="eyebrow">Timer ${lonnYear}</span><span class="v">${S.hours.toFixed(1).replace('.', ',')}</span><span class="s">${n} måneder i turnusen</span></div>`;
   document.getElementById('lonnListTitle').textContent = `Utbetalinger ${lonnYear}`;
   const head = `<div class="pay-row pay-head"><span>Utbetales</span><span class="c-per">Tillegg for</span><span class="r c-br">Brutto</span><span class="r c-sk">Skatt</span><span class="r">Netto</span><span></span></div>`;
